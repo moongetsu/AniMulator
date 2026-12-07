@@ -48,6 +48,19 @@
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/library.jpg" width="31%" alt="AniMulator Game Library"/>
+  <img src="assets/screenshots/psp-gameplay.jpg" width="31%" alt="60fps Docked PSP Gameplay"/>
+  <img src="assets/screenshots/flash-archive.jpg" width="31%" alt="Built-in Flash Archive Browser"/>
+</p>
+<p align="center">
+  <i>Game Library with auto boxart · 60fps docked PSP · Built-in Flash Archive browser</i>
+</p>
+
+---
+
 ## ⚡ Quick Start
 
 1. Open **Window -> Extensions -> AniMulator** and dock it anywhere in your workspace.
