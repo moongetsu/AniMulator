@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Validate JSON files
+        shell: pwsh
+        run: |
+          foreach ($f in @("package.json", "version.json")) {
+            Get-Content $f -Raw | ConvertFrom-Json | Out-Null
+            Write-Host "Valid JSON: $f"
+          }
+
+      - name: Syntax check panel JS
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path panel/js -Filter *.js -Recurse | ForEach-Object {
+            node --check $_.FullName
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+      - name: Verify ZXP & manual ZIP packaging
+        run: npm run package
