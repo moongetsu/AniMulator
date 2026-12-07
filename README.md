@@ -48,16 +48,21 @@
 
 ---
 
-## 📸 Screenshots
+## 🎬 Demos
 
+| 60fps PSP (via PPSSPP) | GBA Emulation | Flash Archive Search |
+| :---: | :---: | :---: |
+| <img src="assets/demos/psp-demo.webp" width="260" alt="PSP Emulation Demo"/> | <img src="assets/demos/gba-demo.webp" width="260" alt="GBA Emulation Demo"/> | <img src="assets/demos/flash-demo.webp" width="260" alt="Flash Archive Demo"/> |
+
+<details>
+<summary><b>📸 More Screenshots (Library, Gameplay &amp; Settings)</b></summary>
+<br>
 <p align="center">
   <img src="assets/screenshots/library.jpg" width="31%" alt="AniMulator Game Library"/>
   <img src="assets/screenshots/psp-gameplay.jpg" width="31%" alt="60fps Docked PSP Gameplay"/>
   <img src="assets/screenshots/flash-archive.jpg" width="31%" alt="Built-in Flash Archive Browser"/>
 </p>
-<p align="center">
-  <i>Game Library with auto boxart · 60fps docked PSP · Built-in Flash Archive browser</i>
-</p>
+</details>
 
 ---
 
