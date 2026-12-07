@@ -3,8 +3,28 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - "CSXS/**"
+      - "jsx/**"
+      - "panel/**"
+      - "scripts/**"
+      - "package.json"
+      - "version.json"
+      - ".github/workflows/ci.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "CSXS/**"
+      - "jsx/**"
+      - "panel/**"
+      - "scripts/**"
+      - "package.json"
+      - "version.json"
+      - ".github/workflows/ci.yml"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
