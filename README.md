@@ -12,6 +12,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/moongetsu/AniMulator/releases"><img src="https://img.shields.io/github/v/release/moongetsu/AniMulator?include_prereleases&style=flat-square&color=27272a&labelColor=09090b&label=Release" alt="Latest Release"/></a>
+  <a href="https://github.com/moongetsu/AniMulator/releases"><img src="https://img.shields.io/github/downloads/moongetsu/AniMulator/total?style=flat-square&color=27272a&labelColor=09090b&label=Downloads" alt="Total Downloads"/></a>
   <img src="https://img.shields.io/badge/After_Effects-2020--2026+-27272a?style=flat-square&logo=adobeaftereffects&logoColor=white&labelColor=09090b" alt="After Effects 2020-2026+"/>
   <img src="https://img.shields.io/badge/Platforms-Win_%26_macOS-27272a?style=flat-square&logo=windows11&logoColor=white&labelColor=09090b" alt="Windows and macOS"/>
   <img src="https://img.shields.io/badge/Supporting-13_Consoles_%2B_Flash-27272a?style=flat-square&logo=retroarch&logoColor=white&labelColor=09090b" alt="Supporting 13 Consoles + Flash"/>
