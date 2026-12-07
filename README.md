@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/After_Effects-2020--2026+-1e1e1e?style=for-the-badge&logo=adobeaftereffects&logoColor=white" alt="After Effects 2020-2026+"/>
-  <img src="https://img.shields.io/badge/Platforms-Win_%26_macOS-1e1e1e?style=for-the-badge" alt="Windows and macOS"/>
-  <img src="https://img.shields.io/badge/Systems-13_Consoles_%2B_Flash-1e1e1e?style=for-the-badge" alt="13 Systems"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0-1e1e1e?style=for-the-badge" alt="GPL-3.0"/>
+  <img src="https://img.shields.io/badge/After_Effects-2020--2026+-27272a?style=flat-square&logo=adobeaftereffects&logoColor=white&labelColor=09090b" alt="After Effects 2020-2026+"/>
+  <img src="https://img.shields.io/badge/Platforms-Win_%26_macOS-27272a?style=flat-square&logo=windows11&logoColor=white&labelColor=09090b" alt="Windows and macOS"/>
+  <img src="https://img.shields.io/badge/Supporting-13_Consoles_%2B_Flash-27272a?style=flat-square&logo=retroarch&logoColor=white&labelColor=09090b" alt="Supporting 13 Consoles + Flash"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-27272a?style=flat-square&logo=gnu&logoColor=white&labelColor=09090b" alt="GPL-3.0"/>
 </p>
 
 <p align="center">
