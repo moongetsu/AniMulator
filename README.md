@@ -27,7 +27,8 @@
   <a href="https://github.com/moongetsu/AniMulator/wiki/Supported-Systems">Systems</a> ·
   <a href="https://github.com/moongetsu/AniMulator/wiki/Controls">Controls</a> ·
   <a href="https://github.com/moongetsu/AniMulator/wiki/FAQ">FAQ</a> ·
-  <a href="https://github.com/moongetsu/AniMulator/wiki">Wiki</a>
+  <a href="https://github.com/moongetsu/AniMulator/wiki">Wiki</a> ·
+  <a href="https://github.com/moongetsu/AniMulator/projects">Roadmap</a>
 </p>
 
 <p align="center">
