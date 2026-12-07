@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: AniMulator Wiki & FAQ
+    url: https://github.com/moongetsu/AniMulator/wiki/FAQ
+    about: Check common questions about ROMs, AE 2020 setup, saves, and controllers before opening an issue.
+  - name: Supported Systems & Controls
+    url: https://github.com/moongetsu/AniMulator/wiki/Supported-Systems
+    about: View all 13 supported consoles, Flash Archive, and default keyboard/gamepad bindings.
