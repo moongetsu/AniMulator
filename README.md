@@ -50,9 +50,26 @@
 
 ## 🎬 Demos
 
-| 60fps PSP (via PPSSPP) | GBA Emulation | Flash Archive Search |
-| :---: | :---: | :---: |
-| <img src="assets/demos/psp-demo.webp" width="260" alt="PSP Emulation Demo"/> | <img src="assets/demos/gba-demo.webp" width="260" alt="GBA Emulation Demo"/> | <img src="assets/demos/flash-demo.webp" width="260" alt="Flash Archive Demo"/> |
+<p align="center">
+  <img src="assets/demos/psp-demo.webp" width="100%" alt="60fps PSP Emulation in After Effects"/>
+  <i>60fps docked PSP emulation (via portable PPSSPP) inside After Effects</i>
+</p>
+
+<details>
+<summary><b>🎮 GBA Emulation Demo</b></summary>
+<br>
+<p align="center">
+  <img src="assets/demos/gba-demo.webp" width="100%" alt="GBA Emulation in After Effects"/>
+</p>
+</details>
+
+<details>
+<summary><b>⚡ Flash Archive Search Demo</b></summary>
+<br>
+<p align="center">
+  <img src="assets/demos/flash-demo.webp" width="100%" alt="Built-in Flash Archive Browser"/>
+</p>
+</details>
 
 <details>
 <summary><b>📸 More Screenshots (Library, Gameplay &amp; Settings)</b></summary>
