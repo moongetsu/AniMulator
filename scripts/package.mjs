@@ -18,13 +18,16 @@ if (!manifest.includes(`ExtensionBundleVersion="${baseVersion}"`)) {
   throw new Error(`CSXS/manifest.xml ExtensionBundleVersion does not match version.json base (${baseVersion})`);
 }
 
-// 2. Clean & stage runtime files only
+// 2. Clean & stage runtime files only (exclude README demos & screenshots)
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(stage, { recursive: true });
 for (const entry of ['CSXS', 'jsx', 'panel', 'assets', 'version.json']) {
   const src = path.join(root, entry);
   if (fs.existsSync(src)) {
-    fs.cpSync(src, path.join(stage, entry), { recursive: true });
+    fs.cpSync(src, path.join(stage, entry), {
+      recursive: true,
+      filter: (p) => !p.includes(`${path.sep}demos`) && !p.includes(`${path.sep}screenshots`),
+    });
   }
 }
 
@@ -76,25 +79,21 @@ if (process.platform === 'linux') {
   if (process.env.ZXP_CERT_P12_BASE64) {
     fs.writeFileSync(certPath, Buffer.from(process.env.ZXP_CERT_P12_BASE64, 'base64'));
   } else {
-    await new Promise((resolve, reject) => {
-      zxpSign.selfSignedCert(
-        { country: 'US', province: 'CA', org: 'Moongetsu', name: 'AniMulator', password: certPass, output: certPath },
-        (err) => (err ? reject(err) : resolve())
-      );
+    await zxpSign.selfSignedCert({
+      country: 'US',
+      province: 'CA',
+      org: 'Moongetsu',
+      name: 'AniMulator',
+      password: certPass,
+      output: certPath,
     });
   }
 
-  await new Promise((resolve, reject) => {
-    zxpSign.sign(
-      {
-        input: stage,
-        output: zxpOut,
-        cert: certPath,
-        password: certPass,
-        timestamp: 'http://timestamp.digicert.com',
-      },
-      (err) => (err ? reject(err) : resolve())
-    );
+  await zxpSign.sign({
+    input: stage,
+    output: zxpOut,
+    cert: certPath,
+    password: certPass,
   });
 }
 fs.rmSync(certPath, { force: true });
