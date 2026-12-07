@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a bug or crash in AniMulator
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: ae_version
+    attributes:
+      label: After Effects Version
+      options:
+        - After Effects 2020 (CEP 9)
+        - After Effects 2021
+        - After Effects 2022
+        - After Effects 2023
+        - After Effects 2024
+        - After Effects 2025
+        - After Effects 2026+
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: system
+    attributes:
+      label: Console / Feature
+      options:
+        - GBA / NES (Offline)
+        - EmulatorJS (SNES, N64, NDS, PS1, Sega, Atari, Arcade)
+        - PSP (Native PPSSPP)
+        - Flash (.swf / Ruffle / Flash Archive)
+        - Library / Settings / Render Watcher
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and steps to reproduce it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Screenshots (optional)
+      description: Paste any relevant lines from %TEMP%\AniMulator.log or attach screenshots.

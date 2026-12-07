@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.zxp
+*.zip
+*.p12
+.DS_Store
+Thumbs.db

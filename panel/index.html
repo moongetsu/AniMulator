@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AniMulator</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="mode-home">
+  <!-- Minimalist Top Rail -->
+  <header id="topbar">
+    <div class="rail-left">
+      <button id="btn-home" class="icon-btn hidden" title="Back to Library">
+        <span data-icon="grid"></span>
+      </button>
+      <img class="brand-logo" src="../assets/animulator-logo-transparent.png" alt="AniMulator" />
+      <span class="brand-name">AniMulator</span>
+      <span id="core-badge" class="badge hidden"></span>
+    </div>
+
+    <div class="rail-right">
+      <button id="btn-folder" class="pill-btn" title="Add ROM folder"><span data-icon="folderPlus"></span><span class="btn-label"> Folder</span></button>
+      <button id="btn-pick" class="pill-btn pill-accent" title="Load ROM file"><span data-icon="plus"></span><span class="btn-label"> ROM</span></button>
+      <div id="play-controls" class="play-controls hidden">
+        <button id="btn-timer" class="pill-btn" title="Break Timer (Off / 5m / 10m / 15m)"><span data-icon="clock"></span><span id="timer-label">Break</span></button>
+        <button id="btn-slots" class="icon-btn" title="Visual Save Slots (1-3)"><span data-icon="save"></span></button>
+        <button id="btn-ff" class="icon-btn" title="Fast-Forward 2x"><span data-icon="fastForward"></span></button>
+        <button id="btn-autopause" class="icon-btn active" title="Auto-Pause when clicking back to AE"><span data-icon="zap"></span></button>
+        <button id="btn-crt" class="icon-btn" title="Toggle CRT Scanlines"><span data-icon="tv"></span></button>
+        <button id="btn-pause" class="icon-btn" title="Pause / Resume"><span id="ico-pause-ti" data-icon="pause"></span></button>
+        <button id="btn-mute" class="icon-btn" title="Mute / Unmute"><span id="ico-mute-ti" data-icon="volume"></span></button>
+        <button id="btn-reset" class="icon-btn" title="Reset ROM"><span data-icon="reload"></span></button>
+        <button id="btn-hud" class="icon-btn" title="Full-Bleed Mode (Hide HUD)"><span data-icon="expand"></span></button>
+        <button id="btn-more" class="icon-btn more-btn hidden" title="More Controls"><span data-icon="dots"></span></button>
+      </div>
+      <button id="btn-keys" class="icon-btn" title="Controls"><span data-icon="keyboard"></span></button>
+      <button id="btn-settings" class="icon-btn" title="Settings"><span data-icon="settings"></span></button>
+    </div>
+
+    <input id="file-input" type="file" accept=".gba,.gb,.gbc,.nes,.sfc,.smc,.n64,.z64,.v64,.nds,.vb,.md,.gen,.smd,.sms,.gg,.32x,.chd,.bin,.cue,.pbp,.iso,.cso,.a26,.a78,.j64,.pce,.ngp,.ngc,.ws,.wsc,.wad,.zip,.swf" style="display:none" />
+  </header>
+
+  <!-- Update Banner (AniFlow Style) -->
+  <div id="updateBanner" class="hidden">
+    <span id="updateText">Update available</span>
+    <button id="btn_updateInstall" type="button">Install</button>
+    <button id="btn_updateOpen" type="button">Download</button>
+    <button id="btn_updateDismiss" type="button">x</button>
+  </div>
+
+  <!-- Narrow-Dock Overflow Menu -->
+  <div id="more-pop" class="popover more-pop hidden">
+    <div class="pop-header"><span class="pop-title">More Controls</span></div>
+    <div class="more-grid">
+      <button class="pill-btn" data-proxy="btn-timer"><span data-icon="clock"></span> Break</button>
+      <button class="pill-btn" data-proxy="btn-slots"><span data-icon="save"></span> Slots</button>
+      <button class="pill-btn" data-proxy="btn-ff"><span data-icon="fastForward"></span> 2x Speed</button>
+      <button class="pill-btn" data-proxy="btn-autopause"><span data-icon="zap"></span> Auto-Pause</button>
+      <button class="pill-btn" data-proxy="btn-crt"><span data-icon="tv"></span> CRT</button>
+      <button class="pill-btn" data-proxy="btn-reset"><span data-icon="reload"></span> Reset</button>
+      <button class="pill-btn" data-proxy="btn-hud"><span data-icon="expand"></span> Full-Bleed</button>
+    </div>
+  </div>
+
+  <!-- Visual Save Slots Popover -->
+  <div id="slots-pop" class="popover slots-pop hidden">
+    <div class="pop-header">
+      <span class="pop-title">Save Slots</span>
+    </div>
+    <div id="slots-list"></div>
+  </div>
+
+  <!-- Controls Popover -->
+  <div id="keys-pop" class="popover hidden">
+    <div class="pop-header">
+      <span class="pop-title" id="keys-pop-title">Controls</span>
+      <button id="btn-toggle-keybar" class="mini-link">Hide Bar</button>
+    </div>
+    <div id="keys-pop-rows"></div>
+    <div class="key-row"><span>Gamepad</span><kbd>USB / BT Auto</kbd></div>
+  </div>
+
+  <!-- Main Stage -->
+  <main id="stage">
+    <!-- Home Dashboard -->
+    <section id="home-view">
+      <!-- Spotlight Continue / Drop Hero -->
+      <div id="spotlight-card" class="spotlight-card hidden">
+        <div id="spot-bg" class="spot-bg"></div>
+        <div class="spot-content">
+          <div id="spot-art" class="spot-art"></div>
+          <div class="spot-meta">
+            <div class="spot-kicker">CONTINUE PLAYING</div>
+            <div id="spot-title" class="spot-title"></div>
+            <div id="spot-sub" class="spot-sub"></div>
+          </div>
+          <button id="btn-resume-last" class="pill-btn pill-white"><span data-icon="play" data-size="12"></span> Play</button>
+        </div>
+      </div>
+
+      <div class="hero-card" id="hero-drop">
+        <div class="hero-kicker">QUICK PLAY</div>
+        <div class="hero-title" id="hero-title">Drop a cartridge to play</div>
+        <div class="hero-sub" id="hero-systems">GBA · NES · SNES · GB/GBC · N64 · NDS · PS1 · PSP · SEGA</div>
+      </div>
+
+      <!-- Console Selector Shelf -->
+      <div class="shelf-header">
+        <span class="shelf-label">CONSOLES</span>
+        <button id="btn-all-consoles" class="mini-link hidden">Show All</button>
+      </div>
+      <div id="console-shelf" class="console-shelf"></div>
+
+      <!-- Saved Folders -->
+      <div id="folder-chips" class="folder-chips hidden"></div>
+
+      <!-- Library Toolbar (Search + Grid/List toggle) -->
+      <div class="lib-toolbar">
+        <div class="search-wrap">
+          <span class="search-ico" data-icon="search" data-size="12"></span>
+          <input id="search-input" class="search-input" type="text" placeholder="Filter games..." />
+        </div>
+        <div class="view-toggle">
+          <button id="btn-view-grid" class="icon-btn active" title="Cover Grid"><span data-icon="grid"></span></button>
+          <button id="btn-view-list" class="icon-btn" title="Compact List"><span data-icon="list"></span></button>
+        </div>
+      </div>
+
+      <div class="shelf-header">
+        <span class="shelf-label" id="recent-label">GAME LIBRARY</span>
+        <div style="display:flex;align-items:center;">
+          <button id="btn-browse-flash" class="mini-link hidden" style="margin-right:8px;">Browse Flash Archive</button>
+          <span class="shelf-count" id="shelf-count">0</span>
+        </div>
+      </div>
+      <div id="cartridge-grid" class="cartridge-grid view-grid"></div>
+    </section>
+
+    <!-- Play Viewport -->
+    <section id="play-view" class="hidden">
+      <button id="hud-reveal" class="hud-reveal hidden" title="Show HUD"><span data-icon="chevronDown" data-size="12"></span></button>
+      <div id="play-canvas-area">
+        <div id="frame-wrap"></div>
+        <div id="crt-overlay" class="hidden"></div>
+        <div id="pause-overlay" class="pause-overlay hidden">
+          <div class="pause-box">
+            <div id="pause-title" class="pause-title">Paused</div>
+            <div id="pause-sub" class="pause-sub">Click to resume your break</div>
+          </div>
+        </div>
+      </div>
+      <div id="keybind-strip" class="keybind-strip"></div>
+    </section>
+  </main>
+
+  <!-- Ultra-slim Status Strip -->
+  <footer id="statusbar">
+    <span id="status-text">Starting engine...</span>
+    <span id="render-pill" class="render-pill hidden"><span data-icon="loader" data-size="11"></span> Rendering</span>
+    <span id="gamepad-status" class="gamepad-pill hidden"><span data-icon="gamepad" data-size="12"></span> Pad</span>
+    <span id="engine-text" class="status-right"></span>
+  </footer>
+
+  <!-- Full-Page Sliding Flash Archive Drawer -->
+  <div id="flashDrawer">
+    <div id="fHeader">
+      <button type="button" class="icon-btn" id="btn-close-flash-cat" title="Back"><span data-icon="arrowLeft"></span></button>
+      <span id="fTitle">Flash Archive</span>
+    </div>
+    <div id="fBody">
+      <!-- Browse List View -->
+      <div id="flash-cat-browse">
+        <div class="flash-cat-top">
+          <div class="flash-cat-row1">
+            <div class="search-wrap" style="flex:1;margin-right:6px;">
+              <span class="search-ico" data-icon="search" data-size="12"></span>
+              <input id="flash-search-input" class="search-input" type="text" placeholder="Search Flash Archive..." />
+            </div>
+            <select id="flash-sort-select" class="flash-sort" title="Sort games">
+              <option value="downloads desc">Popular</option>
+              <option value="titleSorter asc">A - Z</option>
+              <option value="date desc">Newest</option>
+            </select>
+          </div>
+          <div id="flash-genre-pills" class="flash-genre-pills">
+            <button type="button" class="genre-pill active" data-genre="all">All</button>
+            <button type="button" class="genre-pill" data-genre="action">Action</button>
+            <button type="button" class="genre-pill" data-genre="platform">Platformer</button>
+            <button type="button" class="genre-pill" data-genre="puzzle">Puzzle</button>
+            <button type="button" class="genre-pill" data-genre="arcade">Arcade</button>
+            <button type="button" class="genre-pill" data-genre="shooter">Shooter</button>
+            <button type="button" class="genre-pill" data-genre="racing">Racing</button>
+            <button type="button" class="genre-pill" data-genre="strategy">Strategy</button>
+          </div>
+        </div>
+        <div id="flash-cat-status" class="flash-cat-status"></div>
+        <div id="flash-cat-grid" class="cartridge-grid view-grid"></div>
+      </div>
+
+      <!-- Drill-Down Game Detail View (Flashpoint Inspector) -->
+      <div id="flash-cat-detail" class="flash-detail hidden">
+        <div class="flash-detail-bar">
+          <button id="btn-flash-detail-back" class="mini-link">&larr; Back to Results</button>
+          <span id="flash-detail-size" class="flash-detail-size"></span>
+        </div>
+        <div class="flash-detail-hero">
+          <div id="flash-detail-thumb" class="flash-detail-thumb"></div>
+          <div class="flash-detail-meta">
+            <div id="flash-detail-title" class="flash-detail-title"></div>
+            <div id="flash-detail-sub" class="flash-detail-sub"></div>
+            <div id="flash-detail-tags" class="flash-detail-tags"></div>
+          </div>
+        </div>
+        <button id="btn-flash-detail-play" class="pill-btn pill-white flash-play-cta">
+          <span data-icon="play" data-size="13"></span> Play Game
+        </button>
+        <div id="flash-detail-controls" class="flash-controls-card">
+          <div class="flash-controls-hdr">
+            <span>CONTROLS</span>
+            <span id="flash-controls-src" class="flash-controls-src"></span>
+          </div>
+          <div id="flash-controls-badges" class="flash-controls-badges"></div>
+          <div id="flash-controls-lines" class="flash-controls-lines"></div>
+        </div>
+        <details id="flash-detail-desc-wrap" class="flash-desc-box">
+          <summary>Description &amp; Notes</summary>
+          <div id="flash-detail-desc" class="flash-desc-body"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- AniFlow-Style Sliding Settings Drawer -->
+  <div id="settingsDrawer">
+    <div id="sHeader">
+      <button type="button" class="icon-btn" id="s_backBtn" title="Back"><span data-icon="arrowLeft"></span></button>
+      <span id="sTitle">Settings</span>
+    </div>
+    <div id="sTabs">
+      <button type="button" class="s-tab active" data-stab="general">Gameplay</button>
+      <button type="button" class="s-tab" data-stab="display">Display</button>
+      <button type="button" class="s-tab" data-stab="system">System</button>
+      <button type="button" class="s-tab" data-stab="downloads">Downloads</button>
+      <button type="button" class="s-tab" data-stab="about">About</button>
+    </div>
+    <div id="sBody">
+      <div class="s-pane active" data-spane="general">
+        <h3>Playback &amp; Break</h3>
+        <div class="s-card">
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_autoPause" />
+            <span class="s-row-text"><strong>Auto-Pause on AE Focus</strong><small>Pause game when you click back into After Effects</small></span>
+          </label>
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_muted" />
+            <span class="s-row-text"><strong>Mute Audio</strong><small>Start games muted by default</small></span>
+          </label>
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_showKeybar" />
+            <span class="s-row-text"><strong>Show Keybind Strip</strong><small>Display active console controls below the game</small></span>
+          </label>
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_renderWatch" />
+            <span class="s-row-text"><strong>Render Queue Watcher</strong><small>Auto-pause game when After Effects finishes rendering</small></span>
+          </label>
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_renderChime" />
+            <span class="s-row-text"><strong>8-Bit Render Chime</strong><small>Play retro sound alert when render completes</small></span>
+          </label>
+        </div>
+        <h3>Audio &amp; Break Timer</h3>
+        <div class="s-card s-card-pad">
+          <div class="s-slider">
+            <div class="s-slider-top"><span>Default Volume</span><span class="s-val" id="s_volVal">100%</span></div>
+            <input type="range" id="s_vol" min="0" max="100" step="5" value="100" />
+          </div>
+          <div class="s-slider">
+            <div class="s-slider-top"><span>Default Break Length</span><span class="s-val" id="s_breakMinVal">10 min</span></div>
+            <input type="range" id="s_breakMin" min="0" max="30" step="5" value="10" />
+          </div>
+        </div>
+      </div>
+
+      <div class="s-pane" data-spane="display">
+        <h3>CRT &amp; Visuals</h3>
+        <div class="s-card">
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_crt" />
+            <span class="s-row-text"><strong>CRT Scanlines</strong><small>Overlay subtle retro scanlines over gameplay</small></span>
+          </label>
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_hideUnsupported" />
+            <span class="s-row-text"><strong>Hide Unsupported Consoles</strong><small>Only show consoles supported on your AE version</small></span>
+          </label>
+        </div>
+        <div class="s-card s-card-pad">
+          <div class="s-slider">
+            <div class="s-slider-top"><span>Scanline Intensity</span><span class="s-val" id="s_crtAlphaVal">28%</span></div>
+            <input type="range" id="s_crtAlpha" min="10" max="75" step="2" value="28" />
+          </div>
+          <div class="s-slider">
+            <div class="s-slider-top"><span>Cover Card Height</span><span class="s-val" id="s_cardHeightVal">112px</span></div>
+            <input type="range" id="s_cardHeight" min="84" max="156" step="4" value="112" />
+          </div>
+          <div class="s-slider">
+            <div class="s-slider-top"><span>Default Library View</span></div>
+            <div style="display:flex;">
+              <button type="button" class="pill-btn" id="s_viewGrid" style="margin-right:6px;">Cover Grid</button>
+              <button type="button" class="pill-btn" id="s_viewList">Compact List</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-pane" data-spane="system">
+        <h3>Optional Modules</h3>
+        <div class="s-card">
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_pspEnabled" />
+            <span class="s-row-text"><strong>Enable PSP Support (Native 60fps)</strong><small>Docked 60fps PSP via portable PPSSPP</small></span>
+          </label>
+          <label class="s-check s-row-item">
+            <input type="checkbox" id="s_flashEnabled" />
+            <span class="s-row-text"><strong>Enable Flash Support (AE 2020 Native)</strong><small>Docked Flash (.swf) via portable Ruffle Desktop</small></span>
+          </label>
+        </div>
+
+        <div id="s_pspConfigWrap" class="hidden">
+          <h3>PPSSPP Configuration</h3>
+          <div class="s-card s-card-pad">
+            <div class="s-about-top" style="margin-bottom:4px;">
+              <span style="font-size:11px;font-weight:600;color:#fff;">PPSSPP Runtime</span>
+              <span id="s_pspStatus" class="badge">Not Installed</span>
+            </div>
+            <div class="s-about-sub" id="s_ppssppPath" style="margin-bottom:8px;word-break:break-all;">Auto-detect</div>
+            <div style="display:flex;flex-wrap:wrap;margin-bottom:10px;">
+              <button type="button" class="pill-btn pill-white" id="s_installPpsspp" style="margin-right:6px;margin-bottom:4px;">Install PPSSPP</button>
+              <button type="button" class="pill-btn" id="s_browsePpsspp" style="margin-right:6px;margin-bottom:4px;">Browse .exe</button>
+              <button type="button" class="pill-btn" id="s_clearPpsspp" style="margin-bottom:4px;">Uninstall</button>
+            </div>
+            <div class="s-slider">
+              <div class="s-slider-top"><span>Internal Resolution</span><span class="s-val" id="s_pspResVal">2x PSP</span></div>
+              <input type="range" id="s_pspRes" min="1" max="4" step="1" value="2" />
+            </div>
+            <div class="s-slider">
+              <div class="s-slider-top"><span>Graphics Backend</span></div>
+              <div style="display:flex;">
+                <button type="button" class="pill-btn" id="s_pspVulkan" style="margin-right:5px;">Vulkan</button>
+                <button type="button" class="pill-btn" id="s_pspD3D11" style="margin-right:5px;">D3D11</button>
+                <button type="button" class="pill-btn" id="s_pspGL">OpenGL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="s_flashConfigWrap" class="hidden">
+        <h3>Flash Runtime (Ruffle)</h3>
+        <div class="s-card s-card-pad" style="margin-bottom:10px;">
+          <div class="s-about-top" style="margin-bottom:4px;">
+            <span style="font-size:11px;font-weight:600;color:#fff;">Ruffle Desktop (AE 2020 / Native)</span>
+            <span id="s_ruffleStatus" class="badge">Not Installed</span>
+          </div>
+          <div class="s-about-sub" id="s_rufflePath" style="margin-bottom:8px;word-break:break-all;">Required on AE 2020, optional on AE 2022+</div>
+          <div style="display:flex;flex-wrap:wrap;margin-bottom:8px;">
+            <button type="button" class="pill-btn pill-white" id="s_installRuffle" style="margin-right:6px;margin-bottom:4px;">Install Ruffle</button>
+            <button type="button" class="pill-btn" id="s_browseRuffle" style="margin-right:6px;margin-bottom:4px;">Browse .exe</button>
+            <button type="button" class="pill-btn" id="s_clearRuffle" style="margin-bottom:4px;">Uninstall</button>
+          </div>
+          <label class="s-check" style="margin-top:4px;">
+            <input type="checkbox" id="s_preferNativeRuffle" />
+            <span class="s-row-text"><strong>Prefer Native Ruffle Desktop</strong><small>Use desktop Ruffle instead of Web WASM on AE 2022+</small></span>
+          </label>
+        </div>
+        </div>
+
+        <h3>Library Maintenance</h3>
+        <div class="s-card s-card-pad">
+          <div style="display:flex;flex-wrap:wrap;">
+            <button type="button" class="pill-btn" id="s_clearBoxart" style="margin-right:6px;margin-bottom:6px;">Clear Boxart Cache</button>
+            <button type="button" class="pill-btn" id="s_clearRecents" style="margin-bottom:6px;">Clear Recent ROMs</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-pane" data-spane="downloads">
+        <h3>Downloaded Flash Games</h3>
+        <div class="s-card s-card-pad" style="margin-bottom:10px;">
+          <div class="s-about-top" style="margin-bottom:8px;">
+            <span id="s_dlSummary" style="font-size:11px;font-weight:600;color:#fff;">0 games · 0.0 MB</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;">
+            <button type="button" class="pill-btn" id="s_dlOpenFolder" style="margin-right:6px;">Open Folder</button>
+            <button type="button" class="pill-btn" id="s_dlDeleteAll">Delete All</button>
+          </div>
+        </div>
+        <div id="s_dlList" class="s-dl-list"></div>
+      </div>
+
+      <div class="s-pane" data-spane="about">
+        <h3>Extension</h3>
+        <div class="s-card s-card-pad">
+          <div class="s-about-top">
+            <div style="display:flex;align-items:center;">
+              <img class="about-logo" src="../assets/animulator-logo-transparent.png" alt="AniMulator" />
+              <span class="s-about-name">AniMulator</span>
+            </div>
+            <span class="badge active">v1.0.0</span>
+          </div>
+          <div class="s-about-sub">AniScripts retro console emulator for After Effects.</div>
+          <div class="s-about-sub" id="s_aboutEngine"></div>
+          <div style="margin-top:8px;">
+            <button type="button" class="pill-btn" id="s_checkUpdate">Check for Updates</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="sFooter">
+      <button type="button" class="pill-btn" id="s_resetAll">Reset All</button>
+      <button type="button" class="pill-btn pill-white" id="s_doneBtn">Done</button>
+    </div>
+  </div>
+
+  <div id="drop-overlay">
+    <div class="drop-box">
+      <div class="drop-title">Insert Cartridge</div>
+      <div class="drop-sub">Release to boot in AniMulator</div>
+    </div>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/logger.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/systems/keybinds.js"></script>
+  <script src="js/cores.js"></script>
+  <script src="js/boxart.js"></script>
+  <script src="js/emulators/gbajs2.js"></script>
+  <script src="js/emulators/jsnes.js"></script>
+  <script src="js/emulators/emulatorjs.js"></script>
+  <script src="js/emulators/psp.js"></script>
+  <script src="js/emulators/ruffle-native.js"></script>
+  <script src="js/emulators/ruffle-web.js"></script>
+  <script src="js/flash-catalog.js"></script>
+  <script src="js/render-watcher.js"></script>
+  <script src="js/updater.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

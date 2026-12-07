@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <defs>
+    <style>
+      .bg { fill: #1e1e1e; stroke: #333333; stroke-width: 1.5; }
+      .shell { fill: #161616; stroke: #ffffff; stroke-width: 2; }
+      .screen { fill: #111111; stroke: #444444; stroke-width: 1.5; }
+      .btn { fill: #242424; stroke: #ffffff; stroke-width: 1.5; }
+      .btn-sub { fill: #1e1e1e; stroke: #888888; stroke-width: 1.2; }
+      .key { fill: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .key-sm { fill: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .lbl { fill: #999999; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 600; text-anchor: middle; letter-spacing: 0.5px; }
+      .title { fill: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; font-weight: 700; text-anchor: middle; letter-spacing: 1.5px; }
+      .sub { fill: #777777; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="752" height="242" rx="14" class="bg"/>
+
+  <!-- Shoulder Buttons (L / R) -->
+  <rect x="86" y="24" width="96" height="26" rx="8" class="btn"/>
+  <text x="134" y="37" class="key-sm">Q  (L)</text>
+  <rect x="578" y="24" width="96" height="26" rx="8" class="btn"/>
+  <text x="626" y="37" class="key-sm">E  (R)</text>
+
+  <!-- Handheld Console Body -->
+  <rect x="48" y="46" width="664" height="172" rx="48" class="shell"/>
+
+  <!-- Center Screen -->
+  <rect x="236" y="64" width="288" height="114" rx="8" class="screen"/>
+  <text x="380" y="108" class="title">ANIMULATOR</text>
+  <text x="380" y="128" class="sub">KEYBOARD &amp; GAMEPAD READY</text>
+  <text x="380" y="148" class="sub">USB / Bluetooth Auto-Detected</text>
+
+  <!-- Start / Select -->
+  <rect x="296" y="188" width="74" height="20" rx="10" class="btn-sub"/>
+  <text x="333" y="198" class="key-sm">V · SEL</text>
+  <rect x="390" y="188" width="84" height="20" rx="10" class="btn-sub"/>
+  <text x="432" y="198" class="key-sm">ENTER · START</text>
+
+  <!-- D-Pad (Arrow Keys) -->
+  <rect x="122" y="84" width="32" height="32" rx="5" class="btn"/>
+  <text x="138" y="100" class="key">&#9650;</text>
+  <rect x="122" y="148" width="32" height="32" rx="5" class="btn"/>
+  <text x="138" y="164" class="key">&#9660;</text>
+  <rect x="90" y="116" width="32" height="32" rx="5" class="btn"/>
+  <text x="106" y="132" class="key">&#9664;</text>
+  <rect x="154" y="116" width="32" height="32" rx="5" class="btn"/>
+  <text x="170" y="132" class="key">&#9654;</text>
+  <rect x="122" y="116" width="32" height="32" rx="3" fill="#1a1a1a" stroke="#444444" stroke-width="1"/>
+  <text x="138" y="200" class="lbl">ARROW KEYS</text>
+
+  <!-- Face Buttons (Z / X / A / S) -->
+  <circle cx="622" cy="96" r="17" class="btn"/>
+  <text x="622" y="96" class="key">S</text>
+  <circle cx="622" cy="166" r="17" class="btn"/>
+  <text x="622" y="166" class="key">Z</text>
+  <circle cx="586" cy="131" r="17" class="btn"/>
+  <text x="586" y="131" class="key">A</text>
+  <circle cx="658" cy="131" r="17" class="btn"/>
+  <text x="658" y="131" class="key">X</text>
+  <text x="622" y="200" class="lbl">ACTION BUTTONS</text>
+</svg>
