@@ -125,14 +125,47 @@ It is built specifically around an editor's workflow:
 
 ## ❓ FAQ
 
-- **Does AniMulator come with console ROMs?**
-  No. You supply your own legally owned ROM files (`.gba`, `.nes`, `.iso`, etc.). For Flash games, you can browse and play directly from the public Internet Archive Flash collection.
-- **Will it slow down After Effects or my renders?**
-  No. When you are on the Library screen or the panel is closed, no emulator is running. While playing, you can pause anytime and Render Queue Watcher will alert you the second your render finishes.
-- **Why do I only see GBA and NES on After Effects 2020?**
-  AE 2020 uses an older built-in browser engine, so AniMulator automatically uses fast offline engines for GBA and NES. You can also turn on **PSP** and **Flash** in **Settings > System** with 1-click portable setup.
-- **Where are my saves and downloaded Flash games stored?**
-  Everything is saved safely in your user AppData folder (`%APPDATA%\AniMulator\`), completely separate from After Effects' cache. You can also manage or delete downloaded Flash games right inside **Settings > Downloads**.
+<details>
+<summary><b>Does AniMulator come with console ROMs?</b></summary>
+<br>
+No. You supply your own legally owned ROM files (<code>.gba</code>, <code>.nes</code>, <code>.iso</code>, etc.). If you want to play immediately with zero setup, open the <b>FLASH</b> tab and click <b>Browse Flash Archive</b> to play thousands of classic Flash games directly from the public Internet Archive.
+</details>
+
+<details>
+<summary><b>Will this slow down After Effects or my renders?</b></summary>
+<br>
+No. When you are on the Library screen or the panel is closed, no emulator is running and resource usage is near zero. While you play, <b>Render Queue Watcher</b> monitors your active render and automatically pauses your game (with an optional 8-bit alert chime) the moment your render finishes.
+</details>
+
+<details>
+<summary><b>Why do I only see GBA and NES on After Effects 2020?</b></summary>
+<br>
+After Effects 2020 uses an older built-in browser engine, so AniMulator automatically uses fast offline engines for GBA and NES. You can also enable <b>60fps PSP</b> and <b>Flash</b> on AE 2020 inside <b>Settings &gt; System</b> with 1-click portable setup. After Effects 2022 - 2026+ supports all 13 systems out of the box.
+</details>
+
+<details>
+<summary><b>How do I enable 60fps PSP or Native Flash?</b></summary>
+<br>
+Open <b>Settings (gear icon) &gt; System</b>, toggle on <b>Enable PSP Support</b> (or <b>Enable Flash Support</b> on AE 2020), and click the 1-click <b>Install</b> button. AniMulator downloads the portable runtime into your user AppData folder automatically with no system-wide install required.
+</details>
+
+<details>
+<summary><b>Where are my saves and downloaded Flash games stored?</b></summary>
+<br>
+Everything is stored in your user AppData folder (<code>%APPDATA%\AniMulator\</code>), completely separate from After Effects' cache. Clearing your AE disk cache will never wipe your saves. You can also view, open, or delete downloaded Flash games anytime in <b>Settings &gt; Downloads</b>.
+</details>
+
+<details>
+<summary><b>Why are keys triggering After Effects instead of the game (or vice versa)?</b></summary>
+<br>
+Click once inside the game viewport to send keyboard input to the game. Click anywhere in After Effects (like your timeline or comp) to return focus to AE. If <b>Auto-Pause</b> is enabled, AniMulator will automatically pause your game the moment you click back into AE.
+</details>
+
+<details>
+<summary><b>Does it work with Xbox, PlayStation, or Switch controllers?</b></summary>
+<br>
+Yes. Plug in or pair any USB or Bluetooth gamepad and press a button. A <b>Pad</b> badge will appear in the bottom status bar and your controller will work automatically.
+</details>
 
 ---
 
