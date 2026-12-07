@@ -1,6 +1,6 @@
 {
   "name": "animulator",
-  "version": "1.0.0",
+  "version": "1.0.0-beta.1",
   "description": "AniScripts retro console emulator CEP extension for Adobe After Effects (AE 2020 - 2026+)",
   "private": true,
   "license": "GPL-3.0-only",

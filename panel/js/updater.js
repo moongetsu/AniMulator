@@ -2,8 +2,8 @@
 window.AniMulatorUpdater = (function () {
   'use strict';
 
-  const VERSION_URL = 'https://gitlab.com/aniscripts/animulator/-/raw/main/version.json';
-  const RELEASES_API_URL = 'https://gitlab.com/api/v4/projects/aniscripts%2Fanimulator/releases';
+  const VERSION_URL = 'https://raw.githubusercontent.com/moongetsu/AniMulator/main/version.json';
+  const RELEASES_API_URL = 'https://api.github.com/repos/moongetsu/AniMulator/releases';
   const MAX_REDIRECTS = 8;
 
   let fs = null;

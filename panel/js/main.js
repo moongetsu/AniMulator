@@ -909,7 +909,7 @@
   });
 
   if (window.AniMulatorUpdater) {
-    window.AniMulatorUpdater.init(csInterface, "1.0.0");
+    window.AniMulatorUpdater.init(csInterface, "1.0.0-beta.1");
     const btnCheckUpd = document.getElementById("s_checkUpdate");
     if (btnCheckUpd && typeof window.AniMulatorUpdater.checkNow === "function") {
       btnCheckUpd.addEventListener("click", function () {
