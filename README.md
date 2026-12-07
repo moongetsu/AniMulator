@@ -71,15 +71,11 @@
 </p>
 </details>
 
-<details>
-<summary><b>📸 More Screenshots (Library, Gameplay &amp; Settings)</b></summary>
-<br>
-<p align="center">
-  <img src="assets/screenshots/library.jpg" width="31%" alt="AniMulator Game Library"/>
-  <img src="assets/screenshots/psp-gameplay.jpg" width="31%" alt="60fps Docked PSP Gameplay"/>
-  <img src="assets/screenshots/flash-archive.jpg" width="31%" alt="Built-in Flash Archive Browser"/>
-</p>
-</details>
+## 📸 Screenshots
+
+| Game Library | 60fps PSP | Flash Archive |
+| :---: | :---: | :---: |
+| <img src="assets/screenshots/library.jpg" width="260" alt="AniMulator Game Library"/> | <img src="assets/screenshots/psp-gameplay.jpg" width="260" alt="60fps Docked PSP Gameplay"/> | <img src="assets/screenshots/flash-archive.jpg" width="260" alt="Built-in Flash Archive Browser"/> |
 
 ---
 
