@@ -27,6 +27,12 @@
   <a href="#-installation">Install</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Moongetsu/AniMulator/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Moongetsu/AniMulator" height="36" alt="Contributors"/>
+  </a>
+</p>
+
 <hr>
 
 ## 🎬 What is AniMulator?
@@ -180,14 +186,6 @@ npm run package
 Outputs signed `dist/AniMulator-vX.Y.Z.zxp` and `dist/AniMulator-vX.Y.Z-manual.zip`.
 
 </details>
-
----
-
-## 👥 Contributors
-
-<a href="https://github.com/Moongetsu/AniMulator/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Moongetsu/AniMulator" height="36" alt="Contributors"/>
-</a>
 
 ---
 
