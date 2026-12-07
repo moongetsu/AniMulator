@@ -50,13 +50,28 @@
 
 ## 🎬 Demos
 
-| 60fps PSP (via PPSSPP) |
-| :---: |
-| <img src="assets/demos/psp-demo.webp" width="100%" alt="60fps PSP Emulation in After Effects"/> |
-
-| GBA Emulation | Flash Archive Search |
-| :---: | :---: |
-| <img src="assets/demos/gba-demo.webp" width="100%" alt="GBA Emulation in After Effects"/> | <img src="assets/demos/flash-demo.webp" width="100%" alt="Built-in Flash Archive Browser"/> |
+<table>
+  <tr>
+    <th colspan="2" align="center">60fps PSP (via PPSSPP)</th>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="assets/demos/psp-demo.webp" width="100%" alt="60fps PSP Emulation in After Effects"/>
+    </td>
+  </tr>
+  <tr>
+    <th align="center">GBA Emulation</th>
+    <th align="center">Flash Archive Search</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/demos/gba-demo.webp" width="100%" alt="GBA Emulation in After Effects"/>
+    </td>
+    <td align="center">
+      <img src="assets/demos/flash-demo.webp" width="100%" alt="Built-in Flash Archive Browser"/>
+    </td>
+  </tr>
+</table>
 
 ## 📸 Screenshots
 
