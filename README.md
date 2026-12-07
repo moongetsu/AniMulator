@@ -186,7 +186,7 @@ Outputs signed `dist/AniMulator-vX.Y.Z.zxp` and `dist/AniMulator-vX.Y.Z-manual.z
 ## 👥 Contributors
 
 <a href="https://github.com/Moongetsu/AniMulator/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Moongetsu/AniMulator" alt="Contributors"/>
+  <img src="https://contrib.rocks/image?repo=Moongetsu/AniMulator" height="36" alt="Contributors"/>
 </a>
 
 ---
